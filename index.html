@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaunchWeb | Webs que generan clientes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #080808;
+            --card-bg: #111111;
+            --text-main: #ffffff;
+            --text-secondary: #c0c0c0;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Canvas Particles */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Typography & Liquid Chrome Dripping */
+        .liquid-chrome {
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            background: linear-gradient(
+                to bottom,
+                #ffffff 0%,
+                #d0d0d0 20%,
+                #a0a0a0 40%,
+                #505050 50%,
+                #b0b0b0 60%,
+                #ffffff 80%,
+                #e0e0e0 100%
+            );
+            background-size: 100% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: chrome-flow 4s ease-in-out infinite alternate, dripping 3s ease-in-out infinite alternate;
+            filter: drop-shadow(0px 10px 15px rgba(255, 255, 255, 0.15));
+            line-height: 1.1;
+        }
+
+        @keyframes chrome-flow {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 0% 100%; }
+        }
+
+        @keyframes dripping {
+            0% { transform: scaleY(1); }
+            100% { transform: scaleY(1.05) translateY(2px); }
+        }
+
+        /* Shared Components */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            text-align: center;
+            margin-bottom: 60px;
+            font-weight: 800;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--text-main);
+            color: var(--bg-color);
+            padding: 0 32px;
+            min-height: 48px;
+            border-radius: 24px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid var(--text-main);
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--text-main);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background: var(--text-main);
+            color: var(--bg-color);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero p {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--text-main);
+            margin: 20px 0 40px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* Projects Grid & Mockups */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        @media (min-width: 1024px) {
+            .projects-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--text-main);
+            border-radius: 12px;
+            overflow: hidden;
+            height: 280px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        @media (min-width: 1024px) {
+            .project-card { height: 380px; }
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+        }
+
+        .preview-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background: #fff;
+        }
+
+        /* Inner Simulated Site */
+        .sim-site {
+            width: 100%;
+            min-height: 700px;
+            display: flex;
+            flex-direction: column;
+            animation: scrollSite 25s ease-in-out infinite alternate;
+        }
+
+        .project-card:hover .sim-site {
+            animation-play-state: paused;
+        }
+
+        @keyframes scrollSite {
+            0%, 5% { transform: translateY(0); }
+            95%, 100% { transform: translateY(calc(-100% + 380px)); }
+        }
+
+        @media (max-width: 1023px) {
+            @keyframes scrollSite {
+                0%, 5% { transform: translateY(0); }
+                95%, 100% { transform: translateY(calc(-100% + 280px)); }
+            }
+        }
+
+        /* Card Overlay */
+        .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(17, 17, 17, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 10;
+        }
+
+        .project-card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        .category-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #000;
+            color: #fff;
+            border: 1px solid #fff;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .card-overlay .project-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .card-overlay .project-desc {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+
+        .card-overlay .btn {
+            font-size: 0.9rem;
+            min-height: 48px;
+        }
+
+        /* Mockup Utilities */
+        .mk-header { height: 40px; display: flex; align-items: center; padding: 0 15px; justify-content: space-between; flex-shrink: 0; }
+        .mk-hero { height: 200px; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; flex-shrink: 0; position: relative; }
+        .mk-title { height: 14px; width: 60%; background: currentColor; margin-bottom: 12px; border-radius: 4px; }
+        .mk-text { height: 8px; width: 80%; background: currentColor; opacity: 0.5; margin-bottom: 8px; border-radius: 4px; }
+        .mk-btn-sm { height: 24px; padding: 0 15px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 8px; font-weight: bold; background: currentColor; color: inherit;}
+        .mk-section { padding: 30px 15px; display: flex; flex-direction: column; gap: 15px; flex-shrink: 0; }
+        .mk-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .mk-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .mk-footer { height: 60px; background: #000; opacity: 0.8; flex-shrink: 0; }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        @media (min-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        .service-title {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .service-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @media (min-width: 1024px) {
+            .pricing-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .pricing-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 40px 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+            position: relative;
+            color: var(--text-main);
+        }
+
+        .pricing-card.recommended {
+            border-color: var(--text-main);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+            transform: scale(1.05);
+            z-index: 2;
+        }
+        
+        @media (max-width: 1023px) {
+            .pricing-card.recommended {
+                transform: scale(1);
+            }
+        }
+
+        .badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--text-main);
+            color: var(--bg-color);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .plan-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 24px;
+        }
+
+        .plan-price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 32px;
+            flex-grow: 1;
+            padding: 0;
+        }
+
+        .plan-features li {
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        /* Contact */
+        .contact-section {
+            text-align: center;
+            max-width: 600px;
+            background: #000;
+            border-radius: 12px;
+            padding: 60px 20px;
+        }
+
+        .contact-section p {
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .contact-small {
+            display: block;
+            margin-top: 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .footer-slogan {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .footer-copyright {
+            color: #666;
+            font-size: 0.85rem;
+        }
+        
+        .footer-wpp {
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        /* Sticky WhatsApp Monochrome */
+        .sticky-wpp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #000;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+            z-index: 100;
+            animation: pulse-wpp 2s infinite;
+            transition: transform 0.3s ease;
+        }
+
+        .sticky-wpp:hover {
+            transform: scale(1.1);
+            animation: none;
+        }
+
+        @keyframes pulse-wpp {
+            0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 255, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+
+        .sticky-wpp svg, .footer-wpp svg, .contact-section svg {
+            width: 35px;
+            height: 35px;
+            fill: white;
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 50;
+            background: rgba(8, 8, 8, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: none;
+        }
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: var(--text-main);
+            transition: 0.3s;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            transform: translateX(100%);
+            transition: transform 0.4s ease;
+            z-index: 40;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .mobile-menu a {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        @media (min-width: 768px) {
+            .hamburger {
+                display: none;
+            }
+            .nav-links {
+                display: flex;
+                gap: 30px;
+            }
+            .nav-links a {
+                font-weight: 500;
+                font-size: 0.95rem;
+                transition: color 0.3s;
+            }
+            .nav-links a:hover {
+                color: var(--text-secondary);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="particles-canvas"></canvas>
+
+    <nav>
+        <a href="#" class="nav-logo">LAUNCHWEB</a>
+        <div class="nav-links">
+            <a href="#proyectos">Proyectos</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#precios">Planes</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#proyectos" class="menu-link">Proyectos</a>
+        <a href="#servicios" class="menu-link">Servicios</a>
+        <a href="#precios" class="menu-link">Planes</a>
+        <a href="#contacto" class="menu-link">Contacto</a>
+    </div>
+
+    <section class="hero" id="inicio">
+        <h1 class="liquid-chrome">LaunchWeb</h1>
+        <p>Webs que generan clientes</p>
+        <div class="hero-btns">
+            <a href="#proyectos" class="btn btn-outline">Ver Proyectos</a>
+            <a href="https://wa.me/5493513538786" target="_blank" class="btn">
+                Contactanos
+            </a>
+        </div>
+    </section>
+
+    <section id="proyectos">
+        <h2 class="section-title fade-in">Nuestro Trabajo</h2>
+        <div class="projects-grid">
+            
+            <!-- 1. CLÍNICA DENTAL -->
+            <div class="project-card fade-in">
+                <div class="preview-container">
+                    <div class="sim-site" style="background: #f0faf8; color: #1a2f4a;">
+                        <div class="mk-header" style="background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                            <div style="font-size: 14px; font-weight: bold;">🦷 Clínica</div>
+                            <div style="display:flex; gap:8px;">
+                                <div class="mk-text" style="width:20px; margin:0;"></div>
+                                <div class="mk-text" style="width:20px; margin:0;"></div>
+                            </div>
+                        </div>
+                        <div class="mk-hero" style="background: #e0f2f1;">
+                            <div style="font-size:36px; margin-bottom:15px;">🦷</div>
+                            <div class="mk-title" style="width: 70%; height: 18px;"></div>
+                            <div class="mk-text" style="width: 50%;"></div>
+                            <div class="mk-btn-sm" style="background: #1a2f4a; color: #f0faf8; margin-top:15px;">RESERVAR TURNO</div>
+                        </div>
+                        <div class="mk-section">
+                            <div class="mk-title" style="width:40%; margin: 0 auto 15px auto;"></div>
+                            <div class="mk-grid-3">
+                                <div style="height: 80px; background: #1a2f4a; opacity: 0.1; border-radius: 8px;"></div>
+                                <div style="height: 80px; background: #1a2f4a; opacity: 0.1; border-radius: 8px;"></div>
+                                <div style="height: 80px; background: #1a2f4a; opacity: 0.1; border-radius: 8px;"></div>
+                            </div>
+                        </div>
+                        <div class="mk-section" style="background: #1a2f4a; color: #f0faf8;">
+                            <div class="mk-title" style="width:30%;"></div>
+                            <div style="display:flex; gap:15px; margin-top:15px;">
+                                <div style="width:60px; height:60px; border-radius:50%; background:#f0faf8; opacity:0.2;"></div>
+                                <div style="flex:1;">
+                                    <div class="mk-title"></div>
+                                    <div class="mk-text"></div>
+                                    <div class="mk-text"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mk-section">
+                            <div class="mk-title" style="width:50%; margin: 0 auto 15px auto;"></div>
+                            <div style="background:#fff; padding:20px; border-radius:12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+                                <div class="mk-text" style="width:100%; height:20px; border-radius:6px; margin-bottom:10px;"></div>
+                                <div class="mk-text" style="width:100%; height:20px; border-radius:6px; margin-bottom:15px;"></div>
+                                <div class="mk-btn-sm" style="background: #1a2f4a; color: #f0faf8; width:100%; height:32px;">ENVIAR</div>
+                            </div>
+                        </div>
+                        <div class="mk-footer" style="background: #0f1c2c;"></div>
+                    </div>
+                </div>
+                <div class="card-overlay">
+                    <span class="category-tag">Salud</span>
+                    <h3 class="project-title">Clínica Dental</h3>
+                    <p class="project-desc">Web profesional para consultorios odontológicos</p>
+                    <a href="https://wa.me/5493513538786?text=Hola,%20me%20interesa%20el%20estilo%20Clínica%20Dental" target="_blank" class="btn btn-outline" style="background:#000; color:#fff; border-color:#fff;">
+                        Consultar este estilo
+                    </a>
+                </div>
+            </div>
+
+            <!-- 2. GIMNASIO -->
+            <div class="project-card fade-in">
+                <div class="preview-container">
+                    <div class="sim-site" style="background: #0a0a0a; color: #ffffff;">
+                        <div class="mk-header" style="background: #111; border-bottom: 1px solid #222;">
+                            <div style="font-size: 14px; font-weight: 900; color: #e53935; font-style: italic;">GYM FIT</div>
+                            <div class="mk-btn-sm" style="background: #e53935; color: white;">ÚNETE</div>
+                        </div>
+                        <div class="mk-hero" style="background: #000;">
+                            <div style="position:absolute; width:100%; height:100%; opacity:0.1; background: repeating-linear-gradient(45deg, #222, #222 10px, #000 10px, #000 20px);"></div>
+                            <div style="font-size:32px; font-weight:900; color:white; z-index:1; transform:skew(-10deg); margin-bottom:5px;">ENTRENÁ</div>
+                            <div style="font-size:32px; font-weight:900; color:#e53935; z-index:1; transform:skew(-10deg);">SIN LÍMITES</div>
+                        </div>
+                        <div class="mk-section">
+                            <div class="mk-title" style="width:40%; margin: 0 auto 20px auto;"></div>
+                            <div class="mk-grid-2">
+                                <div style="background: #111; border:1px solid #333; border-radius:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px;">
+                                    <div class="mk-title" style="width:60%;"></div>
+                                    <div style="font-size:18px; font-weight:bold; color:#e53935; margin-top:10px;">$20K</div>
+                                </div>
+                                <div style="background: #e53935; border:1px solid #ff5252; border-radius:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px;">
+                                    <div class="mk-title" style="width:60%; color:#fff;"></div>
+                                    <div style="font-size:18px; font-weight:bold; color:#fff; margin-top:10px;">$30K</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mk-section" style="background: #111;">
+                            <div class="mk-title" style="width:50%; margin-bottom:15px;"></div>
+                            <div class="mk-grid-3">
+                                <div style="height:40px; background:#222; border-radius:4px;"></div>
+                                <div style="height:40px; background:#e53935; border-radius:4px;"></div>
+                                <div style="height:40px; background:#222; border-radius:4px;"></div>
+                                <div style="height:40px; background:#222; border-radius:4px;"></div>
+                                <div style="height:40px; background:#222; border-radius:4px;"></div>
+                                <div style="height:40px; background:#e53935; border-radius:4px;"></div>
+                            </div>
+                        </div>
+                        <div class="mk-section">
+                            <div class="mk-grid-3">
+                                <div style="height:70px; background:#222; border-radius:50%;"></div>
+                                <div style="height:70px; background:#222; border-radius:50%;"></div>
+                                <div style="height:70px; background:#222; border-radius:50%;"></div>
+                            </div>
+                        </div>
+                        <div class="mk-footer" style="background: #000; border-top: 2px solid #e53935;"></div>
+                    </div>
+                </div>
+                <div class="card-overlay">
+                    <span class="category-tag">Fitness</span>
+                    <h3 class="project-title">Gimnasio</h3>
+                    <p class="project-desc">Sitio de alto impacto para centros deportivos</p>
+                    <a href="https://wa.me/5493513538786?text=Hola,%20me%20interesa%20el%20estilo%20Gimnasio" target="_blank" class="btn btn-outline" style="background:#000; color:#fff; border-color:#fff;">
+                        Consultar este estilo
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3. NEON BITE -->
+            <div class="project-card fade-in">
+                <div class="preview-container">
+                    <div class="sim-site" style="background: #080808; color: #ffffff;">
+                        <div class="mk-header" style="background: #000; border-bottom: 1px solid #00d4ff; box-shadow: 0 0 10px rgba(0,212,255,0.3);">
+                            <div style="font-size: 14px; font-weight: 900; color: #39ff14; text-shadow: 0 0 5px #39ff14;">NEON BITE</div>
+                        </div>
+                        <div class="mk-hero" style="background: #000; background-image: radial-gradient(circle at center, rgba(0,212,255,0.2) 0%, transparent 60%);">
+                            <div style="font-size:36px; font-weight:900; color:#00d4ff; text-shadow: 0 0 15px #00d4ff;">CYBER</div>
+                            <div style="font-size:36px; font-weight:900; color:#39ff14; text-shadow: 0 0 15px #39ff14;">BURGER</div>
+                            <div class="mk-btn-sm" style="background: transparent; border: 1px solid #39ff14; color: #39ff14; box-shadow: 0 0 8px #39ff14; margin-top:20px; padding: 0 20px;">ORDENAR</div>
+                        </div>
+                        <div class="mk-section">
+                            <div class="mk-grid-2">
+                                <div style="height: 100px; background: #111; border:1px solid #00d4ff; border-radius:12px; box-shadow: inset 0 0 15px rgba(0,212,255,0.2);"></div>
+                                <div style="height: 100px; background: #111; border:1px solid #39ff14; border-radius:12px; box-shadow: inset 0 0 15px rgba(57,255,20,0.2);"></div>
+                                <div style="height: 100px; background: #111; border:1px solid #00d4ff; border-radius:12px; box-shadow: inset 0 0 15px rgba(0,212,255,0.2);"></div>
+                                <div style="height: 100px; background: #111; border:1px solid #39ff14; border-radius:12px; box-shadow: inset 0 0 15px rgba(57,255,20,0.2);"></div>
+                            </div>
+                        </div>
+                        <div class="mk-section" style="background: #0a0a0a; border-top: 1px dashed #00d4ff;">
+                            <div class="mk-title" style="width:60%; color:#00d4ff; margin:0 auto 15px auto; text-shadow: 0 0 5px #00d4ff; height:18px;"></div>
+                            <div style="height:80px; background:#111; border-radius:12px; display:flex; align-items:center; justify-content:center; border: 1px solid #333;">
+                                <div style="font-size:28px;">🛵</div>
+                            </div>
+                        </div>
+                        <div class="mk-footer" style="background: #000; border-top: 1px solid #39ff14; box-shadow: 0 -5px 15px rgba(57,255,20,0.1);"></div>
+                    </div>
+                </div>
+                <div class="card-overlay">
+                    <span class="category-tag">Gastronomía</span>
+                    <h3 class="project-title">Neon Bite</h3>
+                    <p class="project-desc">Experiencia futurista para restaurantes y hamburgueserías</p>
+                    <a href="https://wa.me/5493513538786?text=Hola,%20me%20interesa%20el%20estilo%20Neon%20Bite" target="_blank" class="btn btn-outline" style="background:#000; color:#fff; border-color:#fff;">
+                        Consultar este estilo
+                    </a>
+                </div>
+            </div>
+
+            <!-- 4. HAIR SALON -->
+            <div class="project-card fade-in">
+                <div class="preview-container">
+                    <div class="sim-site" style="background: #111111; color: #ffffff;">
+                        <div class="mk-header" style="background: rgba(17,17,17,0.9); justify-content:center; border-bottom: 1px solid #333;">
+                            <div style="font-family: serif; font-size: 16px; color: #c9956c; letter-spacing: 3px;">BEAUTY</div>
+                        </div>
+                        <div class="mk-hero" style="background: #1a1a1a; height: 250px;">
+                            <div style="font-family: serif; font-size:32px; color:#c9956c; font-style: italic;">Elegance</div>
+                            <div class="mk-text" style="width: 40%; margin-top:15px;"></div>
+                        </div>
+                        <div class="mk-section">
+                            <div class="mk-title" style="width:30%; margin: 0 auto 20px auto; color:#c9956c;"></div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:12px; border-bottom:1px dotted #444; padding-bottom:6px;">
+                                <div class="mk-text" style="width:40%; margin:0;"></div>
+                                <div class="mk-text" style="width:20%; margin:0; color:#c9956c; opacity:1;"></div>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:12px; border-bottom:1px dotted #444; padding-bottom:6px;">
+                                <div class="mk-text" style="width:50%; margin:0;"></div>
+                                <div class="mk-text" style="width:20%; margin:0; color:#c9956c; opacity:1;"></div>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:12px; border-bottom:1px dotted #444; padding-bottom:6px;">
+                                <div class="mk-text" style="width:30%; margin:0;"></div>
+                                <div class="mk-text" style="width:20%; margin:0; color:#c9956c; opacity:1;"></div>
+                            </div>
+                        </div>
+                        <div class="mk-section" style="background: #161616;">
+                            <div class="mk-grid-2">
+                                <div style="height:120px; background:#222; border-radius:6px;"></div>
+                                <div style="height:120px; background:#c9956c; opacity:0.3; border-radius:6px;"></div>
+                            </div>
+                        </div>
+                        <div class="mk-section">
+                            <div class="mk-btn-sm" style="width:100%; background:#c9956c; color:#111; height:40px; font-size:10px;">RESERVAR CITA</div>
+                        </div>
+                        <div class="mk-footer" style="background: #0a0a0a;"></div>
+                    </div>
+                </div>
+                <div class="card-overlay">
+                    <span class="category-tag">Belleza</span>
+                    <h3 class="project-title">Hair Salon</h3>
+                    <p class="project-desc">Diseño elegante para peluquerías y salones de belleza</p>
+                    <a href="https://wa.me/5493513538786?text=Hola,%20me%20interesa%20el%20estilo%20Hair%20Salon" target="_blank" class="btn btn-outline" style="background:#000; color:#fff; border-color:#fff;">
+                        Consultar este estilo
+                    </a>
+                </div>
+            </div>
+
+            <!-- 5. TIENDA ONLINE -->
+            <div class="project-card fade-in">
+                <div class="preview-container">
+                    <div class="sim-site" style="background: #ffffff; color: #333333;">
+                        <div class="mk-header" style="background: #ffffff; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                            <div style="font-weight: 900; font-size: 14px; color: #000;">SHOP<span style="color:#ff3d57;">.</span></div>
+                            <div style="font-size:16px;">🛒</div>
+                        </div>
+                        <div class="mk-hero" style="background: #f8f8f8; height: 180px;">
+                            <div style="background: #ff3d57; color: white; padding: 6px 12px; border-radius: 6px; font-weight: bold; font-size: 12px; margin-bottom:15px;">-50% SALE</div>
+                            <div class="mk-title" style="width: 50%; color:#000; height: 18px;"></div>
+                        </div>
+                        <div class="mk-section" style="padding:15px;">
+                            <div style="display:flex; gap:15px; overflow-x:hidden; margin-bottom:10px;">
+                                <div style="min-width:60px; height:60px; border-radius:50%; background:#eee;"></div>
+                                <div style="min-width:60px; height:60px; border-radius:50%; background:#eee;"></div>
+                                <div style="min-width:60px; height:60px; border-radius:50%; background:#eee;"></div>
+                                <div style="min-width:60px; height:60px; border-radius:50%; background:#eee;"></div>
+                            </div>
+                        </div>
+                        <div class="mk-section" style="padding-top:0;">
+                            <div class="mk-grid-2">
+                                <div style="border: 1px solid #eee; border-radius:12px; padding:12px; text-align:center;">
+                                    <div style="height:90px; background:#f5f5f5; border-radius:6px; margin-bottom:12px;"></div>
+                                    <div class="mk-text" style="width:80%; margin:0 auto 6px auto;"></div>
+                                    <div style="font-weight:bold; color:#ff3d57; font-size:14px; margin-bottom:12px;">$99</div>
+                                    <div class="mk-btn-sm" style="background:#000; color:#fff; width:100%; height:28px;"></div>
+                                </div>
+                                <div style="border: 1px solid #eee; border-radius:12px; padding:12px; text-align:center;">
+                                    <div style="height:90px; background:#f5f5f5; border-radius:6px; margin-bottom:12px;"></div>
+                                    <div class="mk-text" style="width:80%; margin:0 auto 6px auto;"></div>
+                                    <div style="font-weight:bold; color:#ff3d57; font-size:14px; margin-bottom:12px;">$149</div>
+                                    <div class="mk-btn-sm" style="background:#000; color:#fff; width:100%; height:28px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mk-footer" style="background: #111;"></div>
+                    </div>
+                </div>
+                <div class="card-overlay">
+                    <span class="category-tag">Ecommerce</span>
+                    <h3 class="project-title">Tienda Online</h3>
+                    <p class="project-desc">Plataforma de ventas completa con carrito y checkout</p>
+                    <a href="https://wa.me/5493513538786?text=Hola,%20me%20interesa%20el%20estilo%20Tienda%20Online" target="_blank" class="btn btn-outline" style="background:#000; color:#fff; border-color:#fff;">
+                        Consultar este estilo
+                    </a>
+                </div>
+            </div>
+
+            <!-- 6. VETERINARIA -->
+            <div class="project-card fade-in">
+                <div class="preview-container">
+                    <div class="sim-site" style="background: #ffffff; color: #444444;">
+                        <div class="mk-header" style="background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                            <div style="font-weight: bold; font-size: 14px; color: #4caf7d;">🐾 VetCare</div>
+                            <div class="mk-btn-sm" style="background:#ff8c42; color:#fff;">URGENCIA</div>
+                        </div>
+                        <div class="mk-hero" style="background: #e8f5e9; height: 180px;">
+                            <div style="font-size:36px; margin-bottom:10px;">🐶🐱</div>
+                            <div class="mk-title" style="width: 60%; color:#2e7d32; height: 16px;"></div>
+                            <div class="mk-text" style="width: 40%;"></div>
+                        </div>
+                        <div class="mk-section">
+                            <div class="mk-grid-3">
+                                <div style="background:#f1f8e9; padding:15px; border-radius:12px; text-align:center;">
+                                    <div style="font-size:20px; margin-bottom:8px;">💉</div>
+                                    <div class="mk-text" style="width:100%; margin:0;"></div>
+                                </div>
+                                <div style="background:#f1f8e9; padding:15px; border-radius:12px; text-align:center;">
+                                    <div style="font-size:20px; margin-bottom:8px;">🦴</div>
+                                    <div class="mk-text" style="width:100%; margin:0;"></div>
+                                </div>
+                                <div style="background:#f1f8e9; padding:15px; border-radius:12px; text-align:center;">
+                                    <div style="font-size:20px; margin-bottom:8px;">🚿</div>
+                                    <div class="mk-text" style="width:100%; margin:0;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mk-section" style="background: #fff3e0;">
+                            <div class="mk-title" style="width:40%; color:#e65100; margin-bottom:15px;"></div>
+                            <div style="display:flex; gap:15px;">
+                                <div style="width:70px; height:70px; border-radius:12px; background:#ffcc80;"></div>
+                                <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+                                    <div class="mk-text" style="width:100%;"></div>
+                                    <div class="mk-text" style="width:100%;"></div>
+                                    <div class="mk-text" style="width:60%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mk-footer" style="background: #2e7d32;"></div>
+                    </div>
+                </div>
+                <div class="card-overlay">
+                    <span class="category-tag">Mascotas</span>
+                    <h3 class="project-title">Veterinaria</h3>
+                    <p class="project-desc">Web cálida y profesional para clínicas veterinarias</p>
+                    <a href="https://wa.me/5493513538786?text=Hola,%20me%20interesa%20el%20estilo%20Veterinaria" target="_blank" class="btn btn-outline" style="background:#000; color:#fff; border-color:#fff;">
+                        Consultar este estilo
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="servicios">
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon">⚡</div>
+                <h3 class="service-title">Entrega Rápida</h3>
+                <p class="service-desc">Tu web lista en 48-72hs</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">📱</div>
+                <h3 class="service-title">Mobile Responsive</h3>
+                <p class="service-desc">Perfecta en cualquier dispositivo</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🔍</div>
+                <h3 class="service-title">SEO Básico</h3>
+                <p class="service-desc">Para que te encuentren en Google</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🛠</div>
+                <h3 class="service-title">Soporte</h3>
+                <p class="service-desc">Te acompañamos después de la entrega</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="precios">
+        <h2 class="section-title fade-in">Planes y Precios</h2>
+        <div class="pricing-grid">
+            
+            <div class="pricing-card fade-in">
+                <h3 class="plan-name">Básico</h3>
+                <div class="plan-price">$40.000 <span>ARS</span></div>
+                <ul class="plan-features">
+                    <li>1 página, diseño simple</li>
+                    <li>Mobile responsive</li>
+                </ul>
+                <a href="https://wa.me/5493513538786?text=Hola,%20me%20interesa%20el%20plan%20Básico" target="_blank" class="btn btn-outline" style="width: 100%;">Elegir Plan</a>
+            </div>
+
+            <div class="pricing-card recommended fade-in">
+                <div class="badge">Más elegido</div>
+                <h3 class="plan-name">Estándar</h3>
+                <div class="plan-price">$80.000 <span>ARS</span></div>
+                <ul class="plan-features">
+                    <li>3 secciones</li>
+                    <li>Formulario</li>
+                    <li>Botón WhatsApp</li>
+                </ul>
+                <a href="https://wa.me/5493513538786?text=Hola,%20me%20interesa%20el%20plan%20Estándar" target="_blank" class="btn" style="width: 100%;">Elegir Plan</a>
+            </div>
+
+            <div class="pricing-card fade-in">
+                <h3 class="plan-name">Premium</h3>
+                <div class="plan-price">$150.000 <span>ARS</span></div>
+                <ul class="plan-features">
+                    <li>Multipage, catálogo</li>
+                    <li>Animaciones</li>
+                    <li>SEO Básico</li>
+                </ul>
+                <a href="https://wa.me/5493513538786?text=Hola,%20me%20interesa%20el%20plan%20Premium" target="_blank" class="btn btn-outline" style="width: 100%;">Elegir Plan</a>
+            </div>
+
+            <div class="pricing-card fade-in">
+                <h3 class="plan-name">Full</h3>
+                <div class="plan-price">$250.000 <span>ARS</span></div>
+                <ul class="plan-features">
+                    <li>Todo incluido</li>
+                    <li>Dominio + hosting 1 año</li>
+                    <li>Soporte 3 meses</li>
+                </ul>
+                <a href="https://wa.me/5493513538786?text=Hola,%20me%20interesa%20el%20plan%20Full" target="_blank" class="btn btn-outline" style="width: 100%;">Elegir Plan</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contacto" class="contact-section fade-in">
+        <h2 class="section-title" style="margin-bottom: 20px;">¿Listo para tener tu web?</h2>
+        <p>Respondemos en menos de 24hs</p>
+        <a href="https://wa.me/5493513538786" target="_blank" class="btn" style="padding: 0 40px; height: 60px; font-size: 1.1rem; border-radius: 30px;">
+            <svg style="width: 20px; height: 20px; margin-right: 10px; fill: var(--bg-color);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-23.2-115-65.1-157zM223.9 413.6c-33.1 0-65.5-8.9-94-25.7l-6.7-4-69.8 18.3L72 334.3l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.4-186.6 184.4zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-2.1-3.6 2.1-3.4 7.5-14.2 2.8-5.6 1.4-10.6-.4-13.4-1.9-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+            Contactanos por WhatsApp
+        </a>
+        <span class="contact-small">+54 9 3513 53-8786</span>
+    </section>
+
+    <footer>
+        <div class="footer-logo">LaunchWeb</div>
+        <div class="footer-slogan">Webs que generan clientes</div>
+        <div class="footer-copyright">© 2025 LaunchWeb. Todos los derechos reservados.</div>
+        <a href="https://wa.me/5493513538786" target="_blank" class="footer-wpp" aria-label="WhatsApp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-23.2-115-65.1-157zM223.9 413.6c-33.1 0-65.5-8.9-94-25.7l-6.7-4-69.8 18.3L72 334.3l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.4-186.6 184.4zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-2.1-3.6 2.1-3.4 7.5-14.2 2.8-5.6 1.4-10.6-.4-13.4-1.9-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+        </a>
+    </footer>
+
+    <!-- Sticky WhatsApp Monochrome -->
+    <a href="https://wa.me/5493513538786" target="_blank" class="sticky-wpp" aria-label="WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+            <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-23.2-115-65.1-157zM223.9 413.6c-33.1 0-65.5-8.9-94-25.7l-6.7-4-69.8 18.3L72 334.3l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.4-186.6 184.4zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-2.1-3.6 2.1-3.4 7.5-14.2 2.8-5.6 1.4-10.6-.4-13.4-1.9-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+        </svg>
+    </a>
+
+    <script>
+        // Canvas Particles
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        let particles = [];
+        
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        
+        window.addEventListener('resize', resize);
+        resize();
+        
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedY = Math.random() * 0.5 + 0.1;
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.y -= this.speedY;
+                if (this.y < -10) {
+                    this.y = height + 10;
+                    this.x = Math.random() * width;
+                }
+            }
+            draw() {
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        
+        for (let i = 0; i < 50; i++) {
+            particles.push(new Particle());
+        }
+        
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // Mobile Menu
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuLinks = document.querySelectorAll('.menu-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('active');
+            const spans = hamburger.querySelectorAll('span');
+            if (mobileMenu.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        }
+
+        hamburger.addEventListener('click', toggleMenu);
+        menuLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
